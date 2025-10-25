@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐢 TMNT Runner + PHP & SQL Viewer 🐢</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos base adicionales */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      color: #00ff90;
+    }
+    iframe {
+      width: 90%;
+      height: 200px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #222;
+    }
+    pre {
+      width: 90%;
+      margin: 10px auto;
+      background: #222;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: left;
+      overflow-x: auto;
+      color: #0f0;
+    }
+    section {
+      margin-top: 40px;
+      padding: 20px;
+      border-top: 2px solid #333;
+    }
+    .subtitle {
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== -->
+  <!-- SECCIÓN PRINCIPAL DEL JUEGO -->
+  <!-- ==================== -->
+  <section id="gameSection">
+    <h1>🐢 Tortugas Ninja Runner 🐢</h1>
+    <p class="subtitle">¡Go Ninja, Go!</p>
+
+    <canvas id="juegoCanvas" width="800" height="400">
+      Tu navegador no soporta Canvas.
+    </canvas>
+
+    <div class="instructions">
+      <p><strong>Controles:</strong> Espacio / Flecha Arriba / Click / Tap para saltar</p>
+    </div>
+  </section>
+
+  <!-- ==================== -->
+  <!-- SECCIÓN PHP -->
+  <!-- ==================== -->
+  <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>config.php</code> desde tu servidor local.</p>
+    <iframe src="config.php"></iframe>
+  </section>
+
+   <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>register.php</code> desde tu servidor local.</p>
+    <iframe src="register.php"></iframe>
+  </section>
+
+   <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>login.php</code> desde tu servidor local.</p>
+    <iframe src="login.php"></iframe>
+  </section>
+
+   <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>logout.php</code> desde tu servidor local.</p>
+    <iframe src="logout.php"></iframe>
+  </section>
+
+   <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>save_score.php</code> desde tu servidor local.</p>
+    <iframe src="save_score.php"></iframe>
+  </section>
+
+   <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>leaderboard.php</code> desde tu servidor local.</p>
+    <iframe src="leaderboard.php"></iframe>
+  </section>
+
+   <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>update_turtle.php</code> desde tu servidor local.</p>
+    <iframe src="update_turtle.php"></iframe>
+  </section>
+
+   <section id="phpSection">
+    <h2>📄 Ver Archivo PHP</h2>
+    <p>Este iframe ejecuta el archivo <code>config.php</code> desde tu servidor local.</p>
+    <iframe src="check_session.php"></iframe>
+  </section>
+
+
+
+  <!-- ==================== -->
+  <!-- SECCIÓN SQL -->
+  <!-- ==================== -->
+  <section id="sqlSection">
+    <h2>💾 Ver Contenido del Archivo SQL</h2>
+    <p>El contenido del archivo <code>database.sql</code> se muestra como texto (no se ejecuta).</p>
+    <pre id="contenido-sql">Cargando contenido SQL...</pre>
+  </section>
+
+  <!-- ==================== -->
+  <!-- SCRIPTS -->
+  <!-- ==================== -->
+  <script src="jquery-3.7.1.js"></script>
+  <script src="api.js"></script>
+  <script src="game.js"></script>
+  <script>
+    // Mostrar contenido del archivo SQL
+    fetch("script.sql")
+      .then(res => res.text())
+      .then(sql => {
+        document.getElementById("contenido-sql").innerText = sql;
+      })
+      .catch(() => {
+        document.getElementById("contenido-sql").innerText = "Error al cargar script.sql";
+      });
+  </script>
+</body>
+</html>
